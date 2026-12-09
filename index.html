@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Journey Through the Frontier Models (2022–2026)</title>
+  <meta name="description" content="From ChatGPT to GPT-6.2 Astra and Claude Mythos: releases, reactions and the loss curves that haven't bent yet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+
+  <!-- Mobile: current position bar -->
+  <div class="mobile-bar" id="mobile-bar" aria-live="polite">
+    <span id="mobile-index">Overview</span>
+    <span id="mobile-name"></span>
+  </div>
+
+  <div class="layout">
+    <!-- Scroll-synced navigation -->
+    <aside class="toc" id="toc" aria-label="Contents">
+      <a class="toc-brand" href="#top">
+        <span class="toc-brand-title">Frontier Models</span>
+        <span class="toc-brand-sub">2022 – 2026</span>
+      </a>
+      <nav class="toc-nav" id="toc-nav"></nav>
+    </aside>
+
+    <main class="content">
+      <!-- Hero -->
+      <header class="hero spy" id="top" data-spy="top">
+        <p class="kicker">An illustrated timeline · 2022–2026</p>
+        <h1>A Journey Through the Frontier Models</h1>
+        <p class="lede">From ChatGPT to Claude Mythos: four years of releases, reactions and loss curves that haven’t bent yet.</p>
+
+        <div class="kpis">
+          <div class="kpi"><strong>2 mo</strong><span>ChatGPT to 100M users</span></div>
+          <div class="kpi kpi-crimson"><strong>−$589B</strong><span>Nvidia, Jan 27, 2025</span></div>
+          <div class="kpi"><strong>7 mo</strong><span>AI task length doubles</span></div>
+          <div class="kpi kpi-accent"><strong>186+</strong><span>Anthropic ECI, 2026</span></div>
+        </div>
+
+        <figure class="card hero-map">
+          <figcaption class="fig-head">
+            <span>Twelve milestones — click to jump</span>
+            <span class="legend"><i class="dot accent"></i>Breakthrough <i class="dot crimson"></i>Concern</span>
+          </figcaption>
+          <svg id="hero-map" viewBox="0 0 720 160" role="img" aria-label="Overview of twelve milestones"></svg>
+        </figure>
+      </header>
+
+      <!-- 01 Timeline -->
+      <section class="section" id="timeline">
+        <div class="section-head spy" data-spy="timeline">
+          <span class="eyebrow">01</span>
+          <h2>Timeline</h2>
+        </div>
+        <div id="timeline-list"></div>
+      </section>
+
+      <!-- 02 Turning points -->
+      <section class="section spy" id="turning-points" data-spy="turning-points">
+        <div class="section-head">
+          <span class="eyebrow">02</span>
+          <h2>Turning points</h2>
+        </div>
+
+        <figure class="card">
+          <figcaption class="fig-head">
+            <span>Shock profile by dimension</span>
+            <span class="muted">Editorial assessment</span>
+          </figcaption>
+          <svg id="risk-matrix" viewBox="0 0 720 180" role="img" aria-label="Risk profile of four turning points"></svg>
+        </figure>
+
+        <div class="turning-grid" id="turning-grid"></div>
+      </section>
+
+      <!-- 03 Official curves -->
+      <section class="section spy" id="curves" data-spy="curves">
+        <div class="section-head">
+          <span class="eyebrow">03</span>
+          <h2>The curves, from the labs</h2>
+        </div>
+        <p class="section-lede">In late 2026 OpenAI and Anthropic published internal pretraining loss and capability curves — including unreleased models.</p>
+        <div id="official-charts"></div>
+      </section>
+
+      <footer class="footer">
+        <span>A Journey Through the Frontier Models</span>
+        <span>Sources: OpenAI · Anthropic · DeepSeek · Google DeepMind · METR · SWE-bench · UBS · FLI · CAIS</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged chart">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">✕</button>
+    <figure class="lightbox-figure">
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
