@@ -1,4 +1,4 @@
-# A Journey Through the Frontier Models (2022–2026)
+# A Journey across the Frontier
 
 An illustrated, source-backed timeline of frontier AI models — from ChatGPT (Nov 2022) to GPT-6.2 Astra, Claude Mythos Preview, and the late-2026 pretraining loss & ECI disclosures by OpenAI and Anthropic.
 
