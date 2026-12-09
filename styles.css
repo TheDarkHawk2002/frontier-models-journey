@@ -490,30 +490,6 @@ h1 {
   margin-left: 6px;
 }
 
-/* Turning points */
-.turning-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin: 16px 0 48px;
-}
-.turn {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--crimson);
-  border-radius: var(--radius);
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.turn .date { font-family: var(--mono); font-size: 0.72rem; color: var(--crimson); }
-.turn h3 { font-size: 1.3rem; margin: 0; }
-.turn p { font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; margin: 0; color: var(--ink); }
-.turn p.is-paraphrase { font-style: italic; color: var(--text); }
-.turn a { font-size: 0.74rem; color: var(--muted); text-decoration: none; margin-top: auto; }
-.turn a:hover { color: var(--accent); text-decoration: underline; }
-
 /* Official charts */
 .official { margin: 0 0 24px; padding: 0; overflow: hidden; }
 .official .fig-head { padding: 16px 20px 0; }
@@ -623,7 +599,6 @@ h1 {
   .kpis { grid-template-columns: repeat(2, 1fr); }
   .ms-head { grid-template-columns: 1fr; }
   .ms-metric { text-align: left; justify-self: start; }
-  .turning-grid { grid-template-columns: 1fr; }
   .quotes { grid-template-columns: 1fr; }
   .ms h3 { font-size: 1.6rem; }
 }

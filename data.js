@@ -536,46 +536,7 @@ const INLINE_CHARTS = {
   }
 };
 
-// Turning points (section 02) — qualitative 3-step scale: 1 = Low, 2 = Medium, 3 = High
-const TURNING_POINTS = [
-  {
-    date: "Mar–May 2023",
-    title: "Pause & extinction letters",
-    quote: "Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.",
-    cite: "Center for AI Safety · signed by Altman, Amodei, Hassabis, Hinton",
-    url: "https://www.safe.ai/work/statement-on-ai-risk",
-    levels: [1, 2, 3, 1]
-  },
-  {
-    date: "Jan 2025",
-    title: "DeepSeek-R1",
-    quote: "Deepseek R1 is AI's Sputnik moment.",
-    cite: "Marc Andreessen · Nvidia −17% the next day",
-    url: "https://en.wikipedia.org/wiki/DeepSeek#Reactions",
-    levels: [3, 3, 2, 1]
-  },
-  {
-    date: "Apr 2026",
-    title: "Claude Mythos withheld",
-    quote: "…not to make it generally available.",
-    cite: "Anthropic · Project Glasswing",
-    url: "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-    levels: [1, 2, 3, 3]
-  },
-  {
-    date: "Dec 2026",
-    title: "Loss limits vs. RL",
-    quote: "Pretraining loss can't see what post-training RL adds.",
-    paraphrase: true,
-    cite: "Anthropic's reply to OpenAI · paraphrased",
-    url: "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-    levels: [2, 3, 3, 3]
-  }
-];
-
-const RISK_DIMENSIONS = ["Markets", "Geopolitics", "Autonomy", "Release gating"];
-
-// Official lab charts (section 03)
+// Official lab charts (section 02)
 const OFFICIAL_CHARTS = [
   {
     id: "openai-loss",

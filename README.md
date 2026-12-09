@@ -9,9 +9,9 @@ An illustrated, source-backed timeline of frontier AI models — from ChatGPT (N
 
 Plain, zero-build **HTML, CSS, and JavaScript** with content separated from rendering:
 
-- `index.html` — Page structure with scroll-synced left navigation, hero overview map, 12 milestones, turning points, and official lab curves
+- `index.html` — Page structure with scroll-synced left navigation, hero overview map, 12 milestones, and official lab curves
 - `styles.css` — Editorial typography (`Newsreader`, `Inter`, `JetBrains Mono`) and responsive mobile bar
-- `data.js` — All 12 milestones, verbatim tweets and excerpts, benchmark data, turning-point ratings, and official chart metadata
+- `data.js` — All 12 milestones, verbatim tweets and excerpts, benchmark data, and official chart metadata
 - `app.js` — Custom SVG chart renderers, scroll-spy TOC with progress indicator, and click-to-zoom lightbox
 - `assets/` — Official OpenAI & Anthropic charts (`openai-pretraining-loss.png`, `anthropic-pretraining-loss.png`, `anthropic-openai-eci.jpg`)
 
@@ -21,7 +21,7 @@ I built this project by steering AI coding and browser-review agents end-to-end 
 
 - **Research & verification:** Compiled primary sources (OpenAI, Anthropic, DeepSeek, METR, SWE-bench, UBS/Reuters, FLI, CAIS), kept all quotes in their original language, and verified direct links to tweets and papers.
 - **Design iteration:** Reworked an initial card-heavy draft into a clean, editorial layout inspired by `ai-2027.com` and cut unnecessary copy down to scannable takeaways.
-- **QA & fixes:** Tested desktop (`1440px`) and mobile (`390px`) in a live browser, fixing SVG label clipping, TOC metric overflow, a mobile `offsetParent` scroll-sync bug, and replacing arbitrary percentage guesses with a qualitative `Low / Med / High` scale.
+- **QA & fixes:** Tested desktop (`1440px`) and mobile (`390px`) in a live browser, fixing SVG label clipping, TOC metric overflow, and a mobile `offsetParent` scroll-sync bug, and trimmed redundant sections to keep the narrative tight.
 
 ## Run locally
 

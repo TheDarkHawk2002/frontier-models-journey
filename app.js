@@ -360,43 +360,6 @@
     });
   }
 
-  // ---------- Turning points ----------
-  function renderTurningPoints() {
-    const svg = $("#risk-matrix");
-    const labelW = 200;
-    const colW = 130;
-    const LABELS = { 1: "Low", 2: "Med", 3: "High" };
-    const COLORS = { 1: C.muted, 2: "#c26a5f", 3: C.crimson };
-    let s = "";
-    RISK_DIMENSIONS.forEach((d, c) => {
-      s += text(labelW + c * colW, 13, d, { size: 11, weight: 600 });
-    });
-    TURNING_POINTS.forEach((t, r) => {
-      const y = 30 + r * 37;
-      s += text(labelW - 16, y + 11, t.title, { anchor: "end", weight: 600 });
-      s += text(labelW - 16, y + 25, t.date, { anchor: "end", mono: true, size: 10, fill: C.faint });
-      t.levels.forEach((lvl, c) => {
-        const x = labelW + c * colW;
-        const col = COLORS[lvl];
-        for (let k = 0; k < 3; k++) {
-          s += rect(x + k * 22, y + 7, 18, 12, k < lvl ? col : C.track, 3);
-        }
-        s += text(x + 70, y + 17, LABELS[lvl], { mono: true, size: 10.5, weight: lvl === 3 ? 700 : 500, fill: lvl >= 2 ? col : C.text });
-      });
-    });
-    svg.innerHTML = s;
-
-    $("#turning-grid").innerHTML = TURNING_POINTS.map(
-      (t) => `
-      <article class="turn">
-        <span class="date">${esc(t.date)}</span>
-        <h3>${esc(t.title)}</h3>
-        <p class="${t.paraphrase ? "is-paraphrase" : ""}">${t.paraphrase ? esc(t.quote) : `“${esc(t.quote)}”`}</p>
-        <a href="${t.url}" target="_blank" rel="noopener noreferrer">${esc(t.cite)} ↗</a>
-      </article>`
-    ).join("");
-  }
-
   // ---------- Official charts ----------
   function renderOfficialCharts() {
     $("#official-charts").innerHTML = OFFICIAL_CHARTS.map(
@@ -454,17 +417,16 @@
           </a>`;
       });
     });
-    html += section("turning-points", "02", "Turning points");
-    html += section("curves", "03", "The curves");
+    html += section("curves", "02", "The curves");
     nav.innerHTML = html;
 
-    const order = ["top", "timeline", ...TIMELINE_DATA.map((m) => `m-${m.id}`), "turning-points", "curves"];
+    const order = ["top", "timeline", ...TIMELINE_DATA.map((m) => `m-${m.id}`), "curves"];
     order.forEach((id) => {
       const el = id === "timeline" ? document.querySelector('[data-spy="timeline"]') : document.getElementById(id);
       const item = nav.querySelector(`[data-target="${id}"]`);
       const msIndex = TIMELINE_DATA.findIndex((m) => `m-${m.id}` === id);
       const label =
-        msIndex >= 0 ? TIMELINE_DATA[msIndex].short : { top: "Overview", timeline: "Timeline", "turning-points": "Turning points", curves: "The curves" }[id];
+        msIndex >= 0 ? TIMELINE_DATA[msIndex].short : { top: "Overview", timeline: "Timeline", curves: "The curves" }[id];
       if (el && item) spyTargets.push({ el, item, label, msIndex });
     });
 
@@ -536,7 +498,6 @@
   // ---------- Init ----------
   renderHeroMap();
   renderTimeline();
-  renderTurningPoints();
   renderOfficialCharts();
   renderToc();
   onScroll();
