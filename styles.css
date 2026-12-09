@@ -29,6 +29,7 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 a { color: inherit; }
@@ -290,6 +291,8 @@ h1 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 .fig-head {
   display: flex;
@@ -348,7 +351,7 @@ h1 {
 }
 .ms-head {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 24px;
   align-items: start;
 }
@@ -582,7 +585,7 @@ h1 {
 
 /* Responsive */
 @media (max-width: 1000px) {
-  .layout { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 0 16px; max-width: 100%; }
   .toc { display: none; }
   .mobile-bar { display: flex; }
   .hero { padding-top: 80px; }

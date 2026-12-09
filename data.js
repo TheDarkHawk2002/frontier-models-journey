@@ -215,7 +215,7 @@ const TIMELINE_DATA = [
         author: "Marc Andreessen",
         handle: "@pmarca · Jan 26, 2025",
         text: "Deepseek R1 is AI's Sputnik moment.",
-        url: "https://arxiv.org/abs/2501.12948"
+        url: "https://en.wikipedia.org/wiki/DeepSeek#Reactions"
       },
       {
         type: "tweet",
@@ -223,7 +223,7 @@ const TIMELINE_DATA = [
         author: "Sam Altman",
         handle: "@sama · Jan 27, 2025",
         text: "deepseek's r1 is an impressive model, particularly around what they're able to deliver for the price. we will obviously deliver much better models and also it's legit invigorating to have a new competitor!",
-        url: "https://arxiv.org/abs/2501.12948"
+        url: "https://x.com/sama/status/1884066337103962416"
       },
       {
         type: "paper",
@@ -253,7 +253,7 @@ const TIMELINE_DATA = [
         author: "Andrej Karpathy",
         handle: "@karpathy · Feb 2, 2025",
         text: "There's a new kind of coding I call \"vibe coding\", where you fully give in to the vibes, embrace exponentials, and forget that the code even exists.",
-        url: "https://x.com/karpathy"
+        url: "https://x.com/karpathy/status/1886192184808149383"
       },
       {
         type: "paper",
@@ -536,7 +536,7 @@ const INLINE_CHARTS = {
   }
 };
 
-// Turning points (section 02)
+// Turning points (section 02) — qualitative 3-step scale: 1 = Low, 2 = Medium, 3 = High
 const TURNING_POINTS = [
   {
     date: "Mar–May 2023",
@@ -544,15 +544,15 @@ const TURNING_POINTS = [
     quote: "Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.",
     cite: "Center for AI Safety · signed by Altman, Amodei, Hassabis, Hinton",
     url: "https://www.safe.ai/work/statement-on-ai-risk",
-    scores: [25, 40, 75, 20]
+    levels: [1, 2, 3, 1]
   },
   {
     date: "Jan 2025",
     title: "DeepSeek-R1",
     quote: "Deepseek R1 is AI's Sputnik moment.",
     cite: "Marc Andreessen · Nvidia −17% the next day",
-    url: "https://arxiv.org/abs/2501.12948",
-    scores: [98, 95, 65, 15]
+    url: "https://en.wikipedia.org/wiki/DeepSeek#Reactions",
+    levels: [3, 3, 2, 1]
   },
   {
     date: "Apr 2026",
@@ -560,7 +560,7 @@ const TURNING_POINTS = [
     quote: "…not to make it generally available.",
     cite: "Anthropic · Project Glasswing",
     url: "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-    scores: [35, 70, 95, 100]
+    levels: [1, 2, 3, 3]
   },
   {
     date: "Dec 2026",
@@ -569,7 +569,7 @@ const TURNING_POINTS = [
     paraphrase: true,
     cite: "Anthropic's reply to OpenAI · paraphrased",
     url: "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-    scores: [45, 75, 92, 80]
+    levels: [2, 3, 3, 3]
   }
 ];
 

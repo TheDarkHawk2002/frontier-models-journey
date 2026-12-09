@@ -365,6 +365,8 @@
     const svg = $("#risk-matrix");
     const labelW = 200;
     const colW = 130;
+    const LABELS = { 1: "Low", 2: "Med", 3: "High" };
+    const COLORS = { 1: C.muted, 2: "#c26a5f", 3: C.crimson };
     let s = "";
     RISK_DIMENSIONS.forEach((d, c) => {
       s += text(labelW + c * colW, 13, d, { size: 11, weight: 600 });
@@ -373,12 +375,13 @@
       const y = 30 + r * 37;
       s += text(labelW - 16, y + 11, t.title, { anchor: "end", weight: 600 });
       s += text(labelW - 16, y + 25, t.date, { anchor: "end", mono: true, size: 10, fill: C.faint });
-      t.scores.forEach((v, c) => {
+      t.levels.forEach((lvl, c) => {
         const x = labelW + c * colW;
-        const col = v >= 80 ? C.crimson : v >= 55 ? "#c26a5f" : C.muted;
-        s += rect(x, y + 6, 88, 14, C.track, 7);
-        s += rect(x, y + 6, (v / 100) * 88, 14, col, 7);
-        s += text(x + 96, y + 17, v, { mono: true, size: 11, weight: 700, fill: v >= 55 ? C.crimson : C.text });
+        const col = COLORS[lvl];
+        for (let k = 0; k < 3; k++) {
+          s += rect(x + k * 22, y + 7, 18, 12, k < lvl ? col : C.track, 3);
+        }
+        s += text(x + 70, y + 17, LABELS[lvl], { mono: true, size: 10.5, weight: lvl === 3 ? 700 : 500, fill: lvl >= 2 ? col : C.text });
       });
     });
     svg.innerHTML = s;
@@ -504,12 +507,14 @@
     updateFill();
     setTimeout(updateFill, 300);
 
-    // keep active item visible inside the TOC
+    // keep active item visible inside the TOC (desktop only; hidden on mobile)
     const toc = $("#toc");
     const item = spyTargets[idx].item;
-    const top = item.offsetTop + item.offsetParent.offsetTop;
-    if (top < toc.scrollTop + 90 || top > toc.scrollTop + toc.clientHeight - 140) {
-      toc.scrollTo({ top: top - toc.clientHeight / 2, behavior: "smooth" });
+    if (toc && item.offsetParent) {
+      const top = item.offsetTop + item.offsetParent.offsetTop;
+      if (top < toc.scrollTop + 90 || top > toc.scrollTop + toc.clientHeight - 140) {
+        toc.scrollTo({ top: top - toc.clientHeight / 2, behavior: "smooth" });
+      }
     }
 
     // mobile bar
